@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8343f"/><stop offset="1" stop-color="#ff6a4d"/></linearGradient>
+    <radialGradient id="cr" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#f4c26b"/><stop offset=".93" stop-color="#d07f2e"/><stop offset="1" stop-color="#8f4c1c"/></radialGradient>
+    <style>
+      .t{font:800 64px 'Segoe UI',Arial,sans-serif;fill:#fff}
+      .s{font:600 22px 'Segoe UI',Arial,sans-serif;fill:#ffe9e6}
+      .d{font:700 16px 'Segoe UI',Arial,sans-serif;fill:#e8343f}
+      .spin{animation:r 14s linear infinite;transform-origin:960px 180px}
+      .bob{animation:b 3s ease-in-out infinite}
+      .fade{animation:f 1.2s ease-out both}
+      @keyframes r{to{transform:rotate(360deg)}}
+      @keyframes b{50%{transform:translateY(-10px)}}
+      @keyframes f{from{opacity:0;transform:translateY(16px)}}
+    </style>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#g)"/>
+  <circle cx="1080" cy="40" r="160" fill="#fff" opacity=".07"/>
+  <circle cx="120" cy="340" r="120" fill="#fff" opacity=".06"/>
+  <g class="fade">
+    <rect x="60" y="40" width="350" height="34" rx="17" fill="#fff"/>
+    <text x="80" y="63" class="d">Developed by Syed Muhammad Tayyab</text>
+    <text x="60" y="160" class="t">14 Street Pizza</text>
+    <text x="60" y="205" class="s">Pizza restaurant landing page · order builder · menu carousel</text>
+    <text x="60" y="240" class="s">HTML · CSS · Vanilla JavaScript · Zero dependencies</text>
+  </g>
+  <g class="spin">
+    <circle cx="960" cy="180" r="130" fill="url(#cr)"/>
+    <circle cx="960" cy="180" r="108" fill="#d7462b"/>
+    <circle cx="960" cy="180" r="102" fill="#ffd27a"/>
+    <g fill="#c0262d"><circle cx="920" cy="140" r="16"/><circle cx="1000" cy="150" r="16"/><circle cx="950" cy="215" r="16"/><circle cx="1010" cy="215" r="14"/><circle cx="905" cy="195" r="13"/><circle cx="970" cy="110" r="12"/></g>
+    <g fill="#2e8b2c"><ellipse cx="985" cy="185" rx="14" ry="6" transform="rotate(30 985 185)"/><ellipse cx="935" cy="170" rx="14" ry="6" transform="rotate(-40 935 170)"/><ellipse cx="960" cy="250" rx="12" ry="5"/></g>
+    <g fill="#1c1c1c"><circle cx="1030" cy="180" r="6"/><circle cx="890" cy="160" r="6"/><circle cx="975" cy="160" r="5"/></g>
+    <g stroke="#a5601f" stroke-width="1.5" opacity=".4"><path d="M960 180L960 72M960 180L1054 126M960 180L1054 234M960 180L960 288M960 180L866 234M960 180L866 126"/></g>
+  </g>
+  <g class="bob"><circle cx="790" cy="70" r="20" fill="#e2312a"/><path d="M790 52l-5-6m5 6l6-6" stroke="#2e8b2c" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="bob" style="animation-delay:-1.5s"><path d="M1110 290C1120 262 1150 255 1165 258 1160 278 1140 300 1110 290z" fill="#2e8b2c"/></g>
+</svg>

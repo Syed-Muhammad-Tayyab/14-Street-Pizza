@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" font-family="Segoe UI,Arial,sans-serif" font-size="14">
+<g><rect x="0" y="0" width="170" height="80" rx="14" fill="#e8343f"/><text x="10" y="104" fill="#555">#E8343F · Tomato red</text></g>
+<g><rect x="182" y="0" width="170" height="80" rx="14" fill="#c9202b"/><text x="192" y="104" fill="#555">#C9202B · Hover red</text></g>
+<g><rect x="364" y="0" width="170" height="80" rx="14" fill="#faf9f6" stroke="#ddd"/><text x="374" y="104" fill="#555">#FAF9F6 · Flour white</text></g>
+<g><rect x="546" y="0" width="170" height="80" rx="14" fill="#1d1d24"/><text x="556" y="104" fill="#555">#1D1D24 · Ink</text></g>
+<g><rect x="728" y="0" width="170" height="80" rx="14" fill="#2e8b2c"/><text x="738" y="104" fill="#555">#2E8B2C · Basil</text></g>
+</svg>

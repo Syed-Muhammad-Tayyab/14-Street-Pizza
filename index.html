@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 Street Pizza</title>
+<meta name="claude:search" content="A bright red-and-white pizza restaurant landing page with floating ingredients, a rotating hero pizza, story, fresh ingredients, a menu carousel, an order builder popup, a family deal, reviews and a closing call to order. Visitors browse pizzas, customise size, crust and toppings, and place an order. Similar to a modern food delivery or pizzeria website.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#e8343f;--red2:#c9202b;--ink:#1d1d24;--mute:#6f6f78;--bg:#faf9f6;--card:#fff;--line:#ececec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.s{font-family:"Kaushan Script",cursive;color:var(--red);font-weight:400;letter-spacing:0}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border:0;border-radius:99px;padding:8px 8px 8px 22px;font:600 15px "Plus Jakarta Sans";cursor:pointer;text-decoration:none;transition:.25s;min-height:46px}
+.btn i{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;transition:.25s}
+.btn:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 24px #e8343f44}.btn:hover i{transform:rotate(-45deg)}
+.eb{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}.eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.pz{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 24px 30px #00000038)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav .w{display:flex;align-items:center;height:76px;gap:20px}
+nav.sc{background:#faf9f6e6;backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.logo{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px}
+.links{display:flex;gap:34px;margin:0 auto}
+.links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;position:relative}
+.links a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:.3s}.links a:hover:after{width:100%}
+.ic{width:40px;height:40px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;position:relative;color:var(--ink)}
+.ic:hover{background:#0000000a}
+.ic em{position:absolute;top:2px;right:0;background:var(--red);color:#fff;font:700 10px/16px sans-serif;min-width:16px;border-radius:9px;font-style:normal;transform:scale(0);transition:.3s}
+.ic em.on{transform:scale(1)}
+.ord{background:var(--red);color:#fff;border:0;border-radius:99px;padding:0 22px;height:42px;font:600 14px "Plus Jakarta Sans";cursor:pointer}
+.ord:hover{background:var(--red2)}
+@media(max-width:820px){.links{display:none}.logo{margin-right:auto;white-space:nowrap}}@media(max-width:480px){nav .w{gap:8px;padding:0 16px}.ic:first-of-type{display:none}.ord{padding:0 16px}}
+</style>
+<nav id="nav"><div class="w">
+<a class="logo" href="#top"><b>14</b>14 Street Pizza</a>
+<div class="links"><a href="#story">Our Story</a><a href="#ingredients">Ingredients</a><a href="#menu">Menu</a><a href="#deals">Deals</a></div>
+<button class="ic" aria-label="Search" onclick="location.hash='menu'"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 4 4"/></svg></button>
+<button class="ic" aria-label="Cart" id="cartBtn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h12l-1 11H4z"/><path d="M6 5a3 3 0 0 1 6 0"/></svg><em id="cartN">0</em></button>
+<button class="ord" data-open="0">Order Now</button>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:150px;overflow:hidden}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:800}
+.hero h1 .s{font-size:1.05em;position:relative;display:inline-block;margin-right:.15em}
+.hero h1 .s:after{content:"";position:absolute;left:2%;right:6%;bottom:-.02em;height:.07em;border-radius:9px;background:var(--red);transform:rotate(-2deg)}
+.hero p{color:var(--mute);max-width:430px;margin:22px auto 28px}
+.hp{width:min(560px,80vw);margin-top:40px;margin-bottom:calc(min(560px,80vw) * -.48);position:relative;z-index:2}
+.hp .tag{position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#fff;padding:6px 16px;border-radius:99px;font-size:13px;font-weight:600;box-shadow:0 6px 20px #0002;z-index:3;white-space:nowrap}
+.fl{position:absolute;z-index:1;will-change:transform;pointer-events:none}
+.fl svg{display:block;width:100%;height:auto;animation:bob 6s ease-in-out infinite}
+@media(max-width:700px){.fl{opacity:.9;scale:.6}.fl{display:none}.fl:nth-child(4),.fl:nth-child(10){display:block}.hero{padding-top:120px}}@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+</style>
+<header class="hero" id="top">
+<div class="fl" data-d="40" style="left:4%;top:24%;width:70px"></div>
+<div class="fl" data-d="-30" style="left:12%;top:14%;width:56px"></div>
+<div class="fl" data-d="25" style="left:20%;top:36%;width:64px"></div>
+<div class="fl" data-d="-45" style="left:6%;top:62%;width:80px"></div>
+<div class="fl" data-d="30" style="left:16%;top:72%;width:60px"></div>
+<div class="fl" data-d="-35" style="right:20%;top:20%;width:72px"></div>
+<div class="fl" data-d="45" style="right:7%;top:18%;width:96px"></div>
+<div class="fl" data-d="-25" style="right:16%;top:44%;width:56px"></div>
+<div class="fl" data-d="35" style="right:4%;top:58%;width:62px"></div>
+<div class="fl" data-d="-40" style="right:13%;top:74%;width:70px"></div>
+<h1>Your Delicious<br><span class="s">Pizza</span>Start Here!</h1>
+<p>Gather your friends and family and enjoy the best pizza in town. Freshly made and delivered hot!</p>
+<a class="btn" href="#menu">View Our Menu <i>→</i></a>
+<div class="hp"><span class="tag" id="heroTag">Spicy Supreme</span><div class="spin" data-r=".18" data-pz="1"></div></div>
+</header>
+
+<style>
+.story{padding:120px 0 100px;position:relative;z-index:3;background:var(--bg)}
+.story .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story h2,.ing h2,.mh h2,.rev h2{font-size:clamp(32px,4.4vw,52px)}
+.story p{color:var(--mute);max-width:470px;margin:20px 0 34px}
+.stats{display:flex;gap:56px;flex-wrap:wrap}
+.stats b{display:block;font-size:34px;font-weight:700}.stats span{color:var(--mute);font-size:13px}
+.leaf{position:absolute;width:60px}
+@media(max-width:820px){.story .w{grid-template-columns:1fr}}
+</style>
+<section class="story" id="story"><div class="w">
+<div class="rv" style="position:relative"><div class="spin" data-r="-.15" data-pz="0"></div></div>
+<div class="rv">
+<div class="eb">Our Story</div>
+<h2 style="margin-top:14px">Baked with <span class="s">love</span> in the same oven since 2014</h2>
+<p>We started as a tiny corner shop with one oven and a stubborn recipe. Our dough still rests for 48 hours, our sauce is still made by hand, and every pizza still leaves the oven blistering, bubbling and ready for the table.</p>
+<div class="stats"><div><b data-n="48">0</b><span>Hours dough proofing</span></div><div><b data-n="12">0</b><span>Ingredients made in house</span></div><div><b data-n="30">0</b><span>Minute average delivery</span></div></div>
+</div>
+</div></section>
+
+<style>
+.ing{padding:100px 0;text-align:center}
+.ing .sub{color:var(--mute);margin:12px 0 50px}
+.ig{display:grid;grid-template-columns:1fr minmax(0,460px) 1fr;gap:30px;align-items:center}
+.ig ul{list-style:none;margin:0;padding:0;display:grid;gap:90px}
+.ig li h3{font-size:19px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.ig li p{margin:0;color:var(--mute);font-size:14px}
+.ig .l{text-align:right}.ig .l h3{justify-content:flex-end}
+.ig h3 svg{width:28px}
+@media(max-width:820px){.ig{grid-template-columns:1fr}.ig ul{gap:24px}.ig .l{text-align:left}.ig .l h3{justify-content:flex-start}}
+</style>
+<section class="ing" id="ingredients"><div class="w">
+<div class="eb rv" style="justify-content:center">Ingredients</div>
+<h2 class="rv" style="margin-top:12px">Only <span class="s">fresh</span> things go on top</h2>
+<p class="sub rv">Four simple promises behind every slice we bake.</p>
+<div class="ig">
+<ul class="l rv"><li><h3>Sun-ripened tomatoes<span data-ic="t"></span></h3><p>Crushed by hand every morning for a bright, sweet sauce.</p></li><li><h3>Fresh garden basil<span data-ic="b"></span></h3><p>Picked daily and torn over every pizza as it leaves the oven.</p></li></ul>
+<div class="rv"><div class="spin" data-r=".2" data-pz="2"></div></div>
+<ul class="rv"><li><h3><span data-ic="c"></span>Creamy mozzarella</h3><p>Whole milk cheese that stretches the way it should.</p></li><li><h3><span data-ic="o"></span>Stone baked crust</h3><p>Fired at 450 degrees for a blistered, airy edge.</p></li></ul>
+</div>
+</div></section>
+
+<style>
+.menu{padding:100px 0}
+.mh{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.mh p{max-width:380px;color:var(--mute);margin:0;font-size:15px}
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:20px 4px 30px}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:0 0 calc((100% - 56px)/3);scroll-snap-align:start;background:var(--card);border-radius:28px;padding:22px;position:relative;transition:.35s;border:1px solid var(--line)}
+.pc:hover{transform:translateY(-8px);box-shadow:0 24px 50px #0000001a}
+.pc .im{width:82%;margin:0 auto 10px;transition:.8s}.pc:hover .im{transform:rotate(40deg) scale(1.04)}
+.pc .badge{position:absolute;top:18px;left:18px;background:#fde8ea;color:var(--red);font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px}
+.pc .rt{position:absolute;top:18px;right:18px;font-size:13px;font-weight:600}.pc .rt:before{content:"★ ";color:#f5a524}
+.pc h3{font-size:20px}.pc p{color:var(--mute);font-size:14px;margin:6px 0 18px;min-height:44px}
+.pc .ft{display:flex;align-items:center;justify-content:space-between}
+.pc small{display:block;color:var(--mute);font-size:12px}.pc .pr{font-size:22px;font-weight:700}
+.add{background:var(--red);color:#fff;border:0;border-radius:99px;height:40px;padding:0 18px;font:600 13px "Plus Jakarta Sans";cursor:pointer}.add:hover{background:var(--red2)}
+.cc{display:flex;align-items:center;justify-content:center;gap:18px}
+.ar{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}.ar:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.dots{display:flex;gap:6px}.dots b{width:8px;height:8px;border-radius:9px;background:#ddd;transition:.3s;cursor:pointer}.dots b.on{width:26px;background:var(--red)}
+@media(max-width:900px){.pc{flex-basis:calc((100% - 28px)/2)}}@media(max-width:560px){.pc{flex-basis:88%}}
+</style>
+<section class="menu" id="menu"><div class="w">
+<div class="mh"><div class="rv"><div class="eb">Our Menu</div><h2 style="margin-top:12px">Pick your <span class="s">favorite</span> slice</h2></div>
+<p class="rv">Every pizza is hand stretched, sauced from scratch and baked in our stone oven. Tap any pizza to build it your way.</p></div>
+<div class="track rv" id="track"></div>
+<div class="cc"><button class="ar" id="prev" aria-label="Previous">←</button><div class="dots" id="dots"></div><button class="ar" id="next" aria-label="Next">→</button></div>
+</div></section>
+
+<style>
+.deal{padding:60px 0 100px}
+.dc{background:linear-gradient(120deg,var(--red),#f0505a);border-radius:36px;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:60px;gap:30px;position:relative;overflow:hidden}
+.dc:before{content:"";position:absolute;right:-8%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:#ffffff14}
+.dc .eb{color:#fff;background:#ffffff22;padding:5px 14px;border-radius:99px;width:max-content}.dc .eb:before{background:#fff}
+.dc h2{font-size:clamp(32px,4.4vw,52px);margin:18px 0}.dc .s{color:#fff}
+.dc ul{padding:0;list-style:none;margin:0 0 26px;display:grid;gap:8px}.dc li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--red);font-size:11px;margin-right:10px;font-weight:800}
+.dc .pr{font-size:44px;font-weight:800}.dc del{opacity:.7;font-size:20px;margin-left:10px}
+.dc .btn{background:#fff;color:var(--red);margin-top:20px}.dc .btn i{background:var(--red);color:#fff}
+.dp{position:relative}.off{position:absolute;top:4%;right:6%;width:84px;height:84px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;text-align:center;font:800 22px/1 "Plus Jakarta Sans";z-index:2;transform:rotate(12deg);box-shadow:0 10px 24px #0003}.off small{display:block;font-size:12px}
+@media(max-width:820px){.dc{grid-template-columns:1fr;padding:36px 26px}}
+</style>
+<section class="deal" id="deals"><div class="w"><div class="dc rv">
+<div><div class="eb">Weekend deal</div><h2>The family <span class="s">feast</span> combo</h2>
+<ul><li>2 large pizzas of your choice</li><li>Garlic bread with cheese dip</li><li>Two chilled drinks</li></ul>
+<span class="pr">$29.00</span><del>$42.00</del><br><button class="btn" data-open="2" data-deal="1">Grab the Deal <i>→</i></button></div>
+<div class="dp"><div class="off">30%<small>OFF</small></div><div class="spin" data-r=".12" data-pz="2"></div></div>
+</div></div></section>
+
+<style>
+.rev{padding:100px 0;text-align:center}
+.rg{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:50px;padding:10px 4px}.rg::-webkit-scrollbar{display:none}
+.rc{flex:0 0 calc((100% - 56px)/3);scroll-snap-align:start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.rc .st{color:#f5a524;letter-spacing:2px}.rc q{display:block;margin:14px 0 24px;font-size:16px}
+.rc .who{display:flex;gap:12px;align-items:center}.rc .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.rc b{display:block;font-size:15px}.rc span{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:900px){.rc{flex-basis:calc((100% - 28px)/2)}}@media(max-width:560px){.rc{flex-basis:88%}}
+</style>
+<section class="rev"><div class="w">
+<div class="eb rv" style="justify-content:center">Happy Customers</div>
+<h2 class="rv" style="margin-top:12px">Loved by <span class="s">hungry</span><br>people all over town</h2>
+<div class="rg" id="rg"></div>
+<div class="cc" style="margin-top:24px"><div class="dots" id="rdots"></div></div>
+<p class="note">Sample reviews for this template. Pizza photos from Unsplash.</p>
+</div></section>
+
+<style>
+.cta{padding:90px 0 0;text-align:center;position:relative}
+.cta h2{font-size:clamp(44px,7vw,84px);font-weight:800}
+.cta p{color:var(--mute);max-width:520px;margin:18px auto 0}
+.cta .cp{width:min(380px,70vw);margin:30px auto}
+.info{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:18px}
+.wave{display:block;width:100%;height:70px;margin-top:70px}
+footer{background:var(--red);color:#fff;padding:24px 0 34px;font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#fff}
+</style>
+<section class="cta"><div class="w">
+<h2 class="rv">Hungry <span class="s">yet?</span></h2>
+<p class="rv">Our Cheese Burst has been following you all the way down. It's ready when you are, hot to your door in about 30 minutes.</p>
+<div class="cp rv"><div class="spin" data-r=".2" data-pz="2"></div></div>
+<button class="btn" data-open="2">Order Cheese Burst <i>→</i></button>
+<div class="info"><span>🕒 Open daily, 11 am to 11 pm</span><span>📍 Free delivery within 5 km</span></div>
+</div>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#e8343f" d="M0 40Q60 0 120 40T240 40T360 40T480 40T600 40T720 40T840 40T960 40T1080 40T1200 40T1320 40T1440 40V70H0Z"/></svg>
+<footer><div class="w"><span>© <span id="yr"></span> 14 Street Pizza. All rights reserved.</span><span>Developed by Syed Muhammad Tayyab · @syd_tabii</span></div></footer>
+</section>
+
+<style>
+.mo{position:fixed;inset:0;z-index:100;background:#1d1d2466;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.3s}
+.mo.on{opacity:1;pointer-events:auto}
+.mb{width:min(1000px,100%);max-height:92vh;background:#fff;border-radius:28px;display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;transform:translateY(30px) scale(.97);transition:.35s}
+.mo.on .mb{transform:none}
+.ml{background:var(--red);color:#fff;padding:40px 32px;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden}
+.ml .im{width:min(78%,300px);margin:0 auto 28px;transition:.6s;animation:sp 30s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ml .s{color:#fff;font-size:22px}.ml h3{font-size:28px}.ml p{margin:0;opacity:.9;font-size:14px}
+.mr{padding:34px;overflow-y:auto;position:relative}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:#f3f3f3;cursor:pointer;font-size:16px}
+.mr h4{margin:22px 0 12px;font-size:15px;display:flex;justify-content:space-between}.mr h4 small{font-weight:400;color:var(--mute)}
+.mr h4:first-of-type{margin-top:0}
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ch img{margin-bottom:6px}.ch{border:1.5px solid transparent;border-radius:16px;padding:8px;text-align:center;font-size:12px;cursor:pointer;background:none;font-family:inherit;color:var(--ink)}
+.ch.on{border-color:var(--red);background:#fff5f5}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.op{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:flex-start;background:none;font-family:inherit;text-align:left;color:var(--ink)}
+.op small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.op:before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #ccc;margin-top:2px}
+.op.cb:before{border-radius:5px}
+.op.on{border-color:var(--red);background:#fff5f5}.op.on:before{border:5px solid var(--red)}.op.cb.on:before{border:0;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8l3 3 5-6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qty{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;width:max-content;padding:3px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#f3f3f3;cursor:pointer;font-size:18px}.qty span{width:30px;text-align:center;font-weight:700}
+.seg{display:flex;gap:8px}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:0 16px;height:40px;cursor:pointer;font:600 13px "Plus Jakarta Sans";color:var(--ink)}.seg .on{background:var(--red);border-color:var(--red);color:#fff}
+.mr label{display:block;font-size:13px;font-weight:600}
+.mr input{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font:16px "Plus Jakarta Sans"}
+.mr input:focus{outline:2px solid var(--red);border-color:transparent}
+.tot{position:sticky;bottom:-34px;background:#fff;margin:24px -34px -34px;padding:18px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.tot small{display:block;color:var(--mute);font-size:12px}.tot b{font-size:26px}
+.done{text-align:center;padding:60px 20px}.done b{font-size:60px;display:block}
+@media(max-width:760px){.mb{grid-template-columns:1fr}.ml{display:none}.ops,.chs{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;z-index:200;font-size:14px;transition:.35s}.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="mo" id="mo" role="dialog" aria-modal="true" aria-label="Your order"><div class="mb">
+<div class="ml"><div class="im" id="mImg"></div><span class="s">Your order</span><h3 id="mName"></h3><p id="mDesc"></p></div>
+<form class="mr" id="form">
+<button type="button" class="x" id="close" aria-label="Close">✕</button>
+<div id="fbody">
+<h4>Choose pizza</h4><div class="chs" id="chs"></div>
+<h4>Size</h4><div class="ops" id="sz"></div>
+<h4>Crust</h4><div class="ops" id="cr"></div>
+<h4>Extra toppings <small>Pick as many as you like</small></h4><div class="ops" id="tp"></div>
+<div class="row2" style="margin-top:22px"><div><h4>Quantity</h4><div class="qty"><button type="button" id="qm" aria-label="Less">−</button><span id="qn">1</span><button type="button" id="qp" aria-label="More">+</button></div></div>
+<div><h4>How do you want it?</h4><div class="seg" id="seg"><button type="button" class="on">Delivery</button><button type="button">Pickup</button></div></div></div>
+<div class="row2" style="margin-top:20px"><label>Full name<input required id="nm" autocomplete="name"></label><label>Phone number<input required id="ph" type="tel" autocomplete="tel"></label></div>
+<label style="margin-top:16px" id="adL">Delivery address<input id="ad" required autocomplete="street-address"></label>
+<div class="tot"><div><small>Total</small><b id="total">$0.00</b></div><button class="btn" type="submit">Place Order <i>→</i></button></div>
+</div>
+</form>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ---------- pizza photos (Unsplash) ---------- */
+const PZ=[
+ {n:"Bella Verde",f:"bella-verde",d:"Sweet corn, green peppers, red onion and mozzarella on a tomato base.",p:12,rt:4.8,tag:"Bestseller"},
+ {n:"Spicy Supreme",f:"paneer-tikka",d:"Jalapenos, banana peppers, pepperoni, ham and pineapple for heat lovers.",p:14,rt:4.9,tag:"Spicy"},
+ {n:"Cheese Burst",f:"cheese-burst",d:"A molten cheese-filled crust with pepperoni and roasted peppers.",p:15,rt:4.7,tag:"Chef's pick"},
+ {n:"Four Cheese",f:"white-pizza",d:"Mozzarella, cheddar, parmesan and provolone baked golden.",p:13,rt:4.6,tag:"Cheesy"},
+ {n:"Pepperoni Classic",f:"pepperoni",d:"Double pepperoni and stretchy mozzarella on our slow-cooked sauce.",p:13,rt:4.8,tag:"Classic"},
+ {n:"Funghi Prosciutto",f:"funghi",d:"Fresh mushrooms and smoked ham over creamy mozzarella.",p:14,rt:4.7,tag:"Favourite"}
+];
+function pizza(i){const z=PZ[i];return `<img class="pz" src="assets/img/${z.f}.webp" alt="${z.n} pizza" width="640" height="640" loading="lazy" decoding="async">`}
+const ING={
+ t:`<svg viewBox="0 0 60 60"><circle cx="30" cy="34" r="22" fill="#e2312a"/><ellipse cx="22" cy="26" rx="6" ry="4" fill="#ff8a7a" opacity=".6"/><path d="M30 14l-6-6m6 6l7-6m-7 6v-8m0 8l-9 2m9-2l9 2" stroke="#2e8b2c" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+ h:`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="#e2312a"/><circle cx="30" cy="30" r="17" fill="#f2584a"/><g fill="#ffd9a8"><ellipse cx="22" cy="24" rx="3" ry="4"/><ellipse cx="38" cy="24" rx="3" ry="4"/><ellipse cx="22" cy="37" rx="3" ry="4"/><ellipse cx="38" cy="37" rx="3" ry="4"/></g></svg>`,
+ b:`<svg viewBox="0 0 60 60"><path d="M6 44C14 14 42 6 56 8 52 28 34 52 6 44z" fill="#2e8b2c"/><path d="M8 43C22 30 38 18 54 10" stroke="#6cc35a" stroke-width="2" fill="none"/></svg>`,
+ c:`<svg viewBox="0 0 80 60"><path d="M6 40L46 6l28 24v18L6 52z" fill="#f7b928"/><path d="M6 40l68-10v18L6 52z" fill="#fcd34d"/><g fill="#e8961a"><circle cx="28" cy="44" r="3.5"/><circle cx="52" cy="38" r="4"/><circle cx="44" cy="20" r="3"/><circle cx="62" cy="42" r="2.5"/></g></svg>`,
+ o:`<svg viewBox="0 0 60 60"><path d="M8 40a22 22 0 0 1 44 0z" fill="#c9772c"/><rect x="6" y="40" width="48" height="8" rx="4" fill="#8f4c1c"/></svg>`
+};
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ING[e.dataset.ic]);
+const fl=document.querySelectorAll('.fl'),kinds="thbcbhtbct".split('');
+fl.forEach((e,i)=>{e.innerHTML=ING[kinds[i]];e.firstChild.style.animationDelay=(-i*.7)+'s'});
+const spins=[...document.querySelectorAll('.spin')];
+spins.forEach(e=>e.innerHTML=pizza(+e.dataset.pz));
+
+/* ---------- hero tag rotates through names ---------- */
+const tag=document.getElementById('heroTag');let ti=1;
+setInterval(()=>{ti=(ti+1)%4;tag.textContent=PZ[ti].n;spins[0].innerHTML=pizza(ti)},3200);
+
+/* ---------- scroll effects ---------- */
+const nav=document.getElementById('nav');let mx=0,my=0;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function tick(){
+ const y=scrollY;nav.classList.toggle('sc',y>20);
+ spins.forEach(e=>{e.style.transform=`rotate(${y*e.dataset.r}deg)`});
+ fl.forEach(e=>{const d=+e.dataset.d;e.style.transform=`translate(${mx*d}px,${my*d+y*d*-.012}px)`});
+ requestAnimationFrame(tick)}
+tick();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const nio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const b=x.target,t=+b.dataset.n;let c=0;const st=setInterval(()=>{c++;b.textContent=c+(t===30?'m':t===48?'h':'');if(c>=t)clearInterval(st)},1200/t);nio.unobserve(b)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(e=>nio.observe(e));
+
+/* ---------- menu carousel ---------- */
+const track=document.getElementById('track');
+track.innerHTML=PZ.map((z,i)=>`<article class="pc" data-i="${i}"><span class="badge">${z.tag}</span><span class="rt">${z.rt}</span><div class="im" data-open="${i}" style="cursor:pointer">${pizza(i)}</div><h3>${z.n}</h3><p>${z.d}</p><div class="ft"><div><small>Price</small><span class="pr">$${z.p.toFixed(2)}</span></div><button class="add" data-open="${i}">🛒 Add to Cart</button></div></article>`).join('');
+const cards=[...track.children],dots=document.getElementById('dots');
+const per=()=>innerWidth>900?3:innerWidth>560?2:1;
+function mkDots(){const n=cards.length-per()+1;dots.innerHTML=Array.from({length:n},(_,i)=>`<b data-k="${i}"></b>`).join('');sync()}
+function cur(){return Math.round(track.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))}
+function go(k){k=Math.max(0,Math.min(cards.length-per(),k));track.scrollTo({left:cards[k].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})}
+function sync(){const c=cur();[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c))}
+track.addEventListener('scroll',sync);dots.onclick=e=>e.target.dataset.k&&go(+e.target.dataset.k);
+document.getElementById('prev').onclick=()=>go(cur()-1);document.getElementById('next').onclick=()=>go(cur()+1);
+addEventListener('resize',mkDots);mkDots();
+let auto=setInterval(()=>go(cur()+1>cards.length-per()?0:cur()+1),4500);
+track.addEventListener('pointerenter',()=>clearInterval(auto));
+
+/* ---------- reviews ---------- */
+const RV=[["The Cheese Burst is unreal. It shows up hot every single time, even on a rainy Friday night.","Jenny Wilson","Ordered 12 times","#e8343f"],["Proper slow proofed dough and a sauce that tastes like real tomatoes. My new weekend ritual.","Albert Flores","Food blogger","#f59e0b"],["The family combo feeds all of us with leftovers. Ordering takes less than a minute.","Linda Hughes","Family of five","#2e8b2c"],["The Spicy Supreme has real heat and loads of toppings. Perfectly balanced.","Ahmed Raza","Weekly regular","#9b3b7d"],["Crust is crispy outside and airy inside. You can taste the stone oven.","Sara Khan","Pizza lover","#0ea5e9"],["Fast delivery and friendly riders. The White Pizza is so creamy.","Bilal Ahmed","Office lunches","#e8343f"]];
+const rg=document.getElementById('rg');
+rg.innerHTML=RV.map(r=>`<div class="rc"><div class="st">★★★★★</div><q>${r[0]}</q><div class="who"><span class="av" style="background:${r[3]}">${r[1].split(' ').map(w=>w[0]).join('')}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div></div>`).join('');
+const rds=document.getElementById('rdots'),rcs=[...rg.children];
+function rmk(){const n=rcs.length-per()+1;rds.innerHTML=Array.from({length:n},(_,i)=>`<b data-k="${i}"></b>`).join('');rsy()}
+function rcur(){return Math.round(rg.scrollLeft/(rcs[1].offsetLeft-rcs[0].offsetLeft))}
+function rsy(){const c=rcur();[...rds.children].forEach((d,i)=>d.classList.toggle('on',i===c))}
+rg.addEventListener('scroll',rsy);rds.onclick=e=>{if(e.target.dataset.k)rg.scrollTo({left:rcs[+e.target.dataset.k].offsetLeft-rcs[0].offsetLeft,behavior:'smooth'})};
+addEventListener('resize',rmk);rmk();
+setInterval(()=>{const n=rcs.length-per();const k=rcur()>=n?0:rcur()+1;rg.scrollTo({left:rcs[k].offsetLeft-rcs[0].offsetLeft,behavior:'smooth'})},5000);
+
+/* ---------- order modal ---------- */
+const SZ=[["Small","8 inch",0],["Medium","10 inch +$3.00",3],["Large","12 inch +$6.00",6]];
+const CR=[["Classic hand tossed","Included",0],["Thin and crispy","Included",0],["Cheese stuffed","+$3.00",3]];
+const TP=[["Extra cheese",1.5],["Black olives",1],["Jalapenos",1],["Mushrooms",1],["Paneer cubes",2],["Sweet corn",1]];
+const st={p:0,s:1,c:0,t:new Set(),q:1,del:true,deal:false};
+const $=id=>document.getElementById(id),mo=$('mo');
+$('chs').innerHTML=PZ.slice(0,4).map((z,i)=>`<button type="button" class="ch" data-p="${i}">${pizza(i)}${z.n}</button>`).join('');
+$('sz').innerHTML=SZ.map((o,i)=>`<button type="button" class="op" data-s="${i}">${o[0]}<small>${o[1]}</small></button>`).join('').replace(/<div/g,'');
+$('cr').innerHTML=CR.map((o,i)=>`<button type="button" class="op" data-c="${i}"><span>${o[0]}<small>${o[1]}</small></span></button>`).join('');
+$('tp').innerHTML=TP.map((o,i)=>`<button type="button" class="op cb" data-t="${i}"><span>${o[0]}<small>+$${o[1].toFixed(2)}</small></span></button>`).join('');
+$('sz').querySelectorAll('.op').forEach((b,i)=>b.innerHTML=`<span>${SZ[i][0]}<small>${SZ[i][1]}</small></span>`);
+function render(){
+ const z=PZ[st.p];$('mImg').innerHTML=pizza(st.p);$('mName').textContent=st.deal?'Family Feast Combo':z.n;$('mDesc').textContent=st.deal?'2 large pizzas, garlic bread with cheese dip and two chilled drinks.':z.d;
+ document.querySelectorAll('.ch').forEach(b=>b.classList.toggle('on',+b.dataset.p===st.p));
+ document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===st.s));
+ document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===st.c));
+ document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',st.t.has(+b.dataset.t)));
+ $('qn').textContent=st.q;
+ let unit=st.deal?29:z.p+SZ[st.s][2]+CR[st.c][2];st.t.forEach(i=>unit+=TP[i][1]);
+ $('total').textContent='$'+(unit*st.q).toFixed(2);
+ $('adL').style.display=st.del?'':'none';$('ad').required=st.del;
+}
+function open(i,deal){st.p=Math.min(+i,3);st.deal=!!deal;st.q=1;st.t.clear();st.s=deal?2:1;st.c=0;
+ $('fbody').style.display='';const d=document.querySelector('.done');d&&d.remove();render();mo.classList.add('on');document.body.style.overflow='hidden'}
+function close(){mo.classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open,o.dataset.deal);if(o.classList.contains('add'))addCart(PZ[+o.dataset.open].n)}});
+$('close').onclick=close;mo.onclick=e=>{if(e.target===mo)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close();if(!mo.classList.contains('on')&&document.activeElement===document.body){if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)}});
+$('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p!=null){st.p=+b.dataset.p;st.deal=false}
+ if(b.dataset.s!=null)st.s=+b.dataset.s;if(b.dataset.c!=null)st.c=+b.dataset.c;
+ if(b.dataset.t!=null){const t=+b.dataset.t;st.t.has(t)?st.t.delete(t):st.t.add(t)}
+ if(b.id==='qm')st.q=Math.max(1,st.q-1);if(b.id==='qp')st.q=Math.min(20,st.q+1);
+ if(b.parentNode.id==='seg'){[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));st.del=b.textContent==='Delivery'}
+ render()});
+$('form').addEventListener('submit',e=>{e.preventDefault();$('fbody').style.display='none';
+ const d=document.createElement('div');d.className='done';d.innerHTML=`<b>🍕</b><h3 style="font-size:28px">Thanks, <span></span>!</h3><p style="color:var(--mute)">This is a demo, so no real order was sent. In a live build your ${st.del?'delivery':'pickup'} order of ${$('total').textContent} would go to the kitchen here.</p><button type="button" class="btn" id="ok">Back to menu <i>→</i></button>`;
+ d.querySelector('span').textContent=$('nm').value.split(' ')[0];$('form').appendChild(d);$('ok').onclick=close});
+let cn=0;const cartN=$('cartN');
+function addCart(n){cn++;cartN.textContent=cn;cartN.classList.add('on');toast(n+' added. Customise it below.')}
+$('cartBtn').onclick=()=>toast(cn?`${cn} item${cn>1?'s':''} in your cart`:'Your cart is empty');
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
